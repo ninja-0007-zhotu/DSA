@@ -1,23 +1,46 @@
-using ll = long long;
-
 class Solution {
 public:
-    int nthUglyNumber(ll n, ll a, ll b, ll c) {
-        ll ab = lcm(a, b), bc  = lcm(b, c);
-        ll ac = lcm(a, c), abc = lcm(ab, c);
+    using ll = long long;
 
-        auto freq = [&](ll x) {
-            return x / a + x / b + x / c - x / ab - x / bc - x / ac + x / abc;
-        };
-
-        int lo = 1;
-        int hi = min(1LL * min({a, b, c}) * n, 2000000000LL);
-
-        while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
-            freq(mid) < n ? lo = mid + 1 : hi = mid;
+    ll gcd(ll a, ll b) {
+        while (b) {
+            ll r = a % b;
+            a = b;
+            b = r;
         }
 
-        return lo;
+        return a;
+    }
+
+    ll lcm(ll a, ll b) {
+        return (a / gcd(a, b)) * b;
+    }
+
+    int nthUglyNumber(int n, int a, int b, int c) {
+        ll ab = lcm(a, b);
+        ll bc = lcm(b, c);
+        ll ac = lcm(a, c);
+        ll abc = lcm(ab, c);
+
+        auto count = [&](ll x) {
+            return x / a + x / b + x / c
+                 - x / ab - x / bc - x / ac
+                 + x / abc;
+        };
+
+        ll low = 1;
+        ll high = 2e9;
+
+        while (low < high) {
+            ll mid = low + (high - low) / 2;
+
+            if (count(mid) >= n) {
+                high = mid;
+            } else {
+                low = mid + 1;
+            }
+        }
+
+        return low;
     }
 };
