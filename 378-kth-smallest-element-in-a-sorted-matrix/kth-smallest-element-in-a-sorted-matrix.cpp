@@ -1,16 +1,36 @@
 class Solution {
 public:
     int kthSmallest(vector<vector<int>>& matrix, int k) {
-        vector<int> arr;
+        int n = matrix.size();
 
-        for(int i = 0; i < matrix.size(); i++) {
-            for(int j = 0; j < matrix[0].size(); j++) {
-                arr.push_back(matrix[i][j]);
+        int low = matrix[0][0];
+        int high = matrix[n-1][n-1];
+
+        while(low < high) {
+            int mid = low + (high - low) / 2;
+
+            int count = 0;
+            int row = n - 1;
+            int col = 0;
+
+            while(row >= 0 && col < n) {
+                if(matrix[row][col] <= mid) {
+                    count += row + 1;
+                    col++;
+                }
+                else {
+                    row--;
+                }
+            }
+
+            if(count < k) {
+                low = mid + 1;
+            }
+            else {
+                high = mid;
             }
         }
 
-        sort(arr.begin(), arr.end());
-
-        return arr[k-1];
+        return low;
     }
 };
