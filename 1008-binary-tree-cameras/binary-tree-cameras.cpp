@@ -9,30 +9,34 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
+
 class Solution {
-private:
-    int NOT_COVERED = 0;
-    int HAS_CAMERA = 1;
-    int COVERED = 2;
-    int cameras = 0;
 public:
-    int DFS(TreeNode* root) {
-        if (root == nullptr)
-            return COVERED;
-        int left = DFS(root->left);
-        int right = DFS(root->right);
+    int cameras = 0;
+
+    int dfs(TreeNode* root) {
+        if (!root) return 2;
+
+        int left = dfs(root->left);
+        int right = dfs(root->right);
+
         if (left == 0 || right == 0) {
             cameras++;
-            return HAS_CAMERA;
+            return 1;
         }
+
         if (left == 1 || right == 1) {
-            return COVERED;
+            return 2;
         }
-        return NOT_COVERED;
+
+        return 0;
     }
+
     int minCameraCover(TreeNode* root) {
-        if (DFS(root) == NOT_COVERED)
+        if (dfs(root) == 0) {
             cameras++;
+        }
+
         return cameras;
     }
 };
