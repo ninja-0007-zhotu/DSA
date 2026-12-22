@@ -1,33 +1,16 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-
-     if(s.length() != t.length())
-     {
-        return false;
-     }   
-
-     int count[26] = {0};
-
-     for(int i = 0; i < s.length(); i++)
-     {
-        int index = s[i] - 'a';
-        count[index]++;
-     }
-
-     for(int i = 0; i < t.length(); i++)
-     {
-        int index = t[i] - 'a';
-
-        if(count[index] == 0)
-        {
+        if (s.length() != t.length()) {
             return false;
         }
-        else
-        {
-            count[index]--;
+
+        unordered_map<char, int> countS;
+        unordered_map<char, int> countT;
+        for (int i = 0; i < s.length(); i++) {
+            countS[s[i]]++;
+            countT[t[i]]++;
         }
-     }
-        return true;
+        return countS == countT;
     }
 };
